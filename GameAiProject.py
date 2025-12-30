@@ -374,8 +374,14 @@ class Game:
 
     # Restart game
     def restart_game(self):
+        self.timer_running = False
+        sound_manager.stop_music()
+
         self.root.destroy()
-        self.menu.deiconify()
+
+        # Restart the same level
+        Game(tk.Toplevel(self.menu), self.level, None, self.menu)
+
 
     # Close window
     def on_close(self):
@@ -389,3 +395,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     Menu(root)
     root.mainloop()
+
